@@ -27,7 +27,7 @@ Book requests use `title`, `isbn`, `publishedYear`, `copies`, `authorId`. Member
 
 POST returns 201, DELETE 204. Unknown IDs return 404. Invalid fields return 400 with a `fields` object. Business and deletion conflicts return 409. Error responses follow Eventia's `status`, `error`, `message`, `fields`, `timestamp` shape. A book's ISBN must be unique; active loans cannot exceed copies; a member cannot borrow the same book twice at once; and a returned loan cannot be returned again.
 
-Import `postman/Library.postman_collection.json` into Postman. Its `baseUrl` variable defaults to `http://localhost:8080`. Run create requests before requests that use captured IDs. Error examples are under the `Error cases` folder.
+Import `postman/Library.postman_collection.json` into Postman. Its `baseUrl` variable defaults to `http://localhost:8080`. Run the folders in order on a fresh database: create requests capture IDs, error examples come next, and `Cleanup` deletes the test records. Re-running the same create examples without cleanup can hit the ISBN uniqueness rule.
 
 ## Course source
 

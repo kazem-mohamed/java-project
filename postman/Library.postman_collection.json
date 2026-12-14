@@ -13,30 +13,26 @@
       {"name": "GET author", "request": {"method": "GET", "url": "{{baseUrl}}/api/authors/{{authorId}}"}},
       {"name": "GET author's books", "request": {"method": "GET", "url": "{{baseUrl}}/api/authors/{{authorId}}/books"}},
       {"name": "POST author", "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('authorId', pm.response.json().id);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"New Author\",\"country\":\"Egypt\"}"}, "url": "{{baseUrl}}/api/authors"}},
-      {"name": "PUT author", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"Updated Author\",\"country\":\"Egypt\"}"}, "url": "{{baseUrl}}/api/authors/{{authorId}}"}},
-      {"name": "DELETE author", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/authors/{{authorId}}"}}
+      {"name": "PUT author", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"Updated Author\",\"country\":\"Egypt\"}"}, "url": "{{baseUrl}}/api/authors/{{authorId}}"}}
     ]},
     {"name": "Books", "item": [
       {"name": "GET all books", "request": {"method": "GET", "url": "{{baseUrl}}/api/books"}},
       {"name": "GET book", "request": {"method": "GET", "url": "{{baseUrl}}/api/books/{{bookId}}"}},
       {"name": "POST book", "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('bookId', pm.response.json().id);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"title\":\"New Book\",\"isbn\":\"9780000000001\",\"publishedYear\":2020,\"copies\":2,\"authorId\":{{authorId}}}"}, "url": "{{baseUrl}}/api/books"}},
-      {"name": "PUT book", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"title\":\"Updated Book\",\"isbn\":\"9780000000001\",\"publishedYear\":2021,\"copies\":2,\"authorId\":{{authorId}}}"}, "url": "{{baseUrl}}/api/books/{{bookId}}"}},
-      {"name": "DELETE book", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}"}}
+      {"name": "PUT book", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"title\":\"Updated Book\",\"isbn\":\"9780000000001\",\"publishedYear\":2021,\"copies\":2,\"authorId\":{{authorId}}}"}, "url": "{{baseUrl}}/api/books/{{bookId}}"}}
     ]},
     {"name": "Members", "item": [
       {"name": "GET all members", "request": {"method": "GET", "url": "{{baseUrl}}/api/members"}},
       {"name": "GET member", "request": {"method": "GET", "url": "{{baseUrl}}/api/members/{{memberId}}"}},
       {"name": "GET member's loans", "request": {"method": "GET", "url": "{{baseUrl}}/api/members/{{memberId}}/loans"}},
       {"name": "POST member", "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('memberId', pm.response.json().id);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"New Member\",\"email\":\"new.member@example.com\",\"joinedOn\":\"2026-12-14\"}"}, "url": "{{baseUrl}}/api/members"}},
-      {"name": "PUT member", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"Updated Member\",\"email\":\"new.member@example.com\",\"joinedOn\":\"2026-12-14\"}"}, "url": "{{baseUrl}}/api/members/{{memberId}}"}},
-      {"name": "DELETE member", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/members/{{memberId}}"}}
+      {"name": "PUT member", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"name\":\"Updated Member\",\"email\":\"new.member@example.com\",\"joinedOn\":\"2026-12-14\"}"}, "url": "{{baseUrl}}/api/members/{{memberId}}"}}
     ]},
     {"name": "Loans", "item": [
       {"name": "GET all loans", "request": {"method": "GET", "url": "{{baseUrl}}/api/loans"}},
       {"name": "GET loan", "request": {"method": "GET", "url": "{{baseUrl}}/api/loans/{{loanId}}"}},
       {"name": "POST loan", "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('loanId', pm.response.json().id);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"bookId\":{{bookId}},\"memberId\":{{memberId}}}"}, "url": "{{baseUrl}}/api/loans"}},
-      {"name": "PUT return loan", "request": {"method": "PUT", "url": "{{baseUrl}}/api/loans/{{loanId}}/return"}},
-      {"name": "DELETE loan", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/loans/{{loanId}}"}}
+      {"name": "PUT return loan", "request": {"method": "PUT", "url": "{{baseUrl}}/api/loans/{{loanId}}/return"}}
     ]},
     {"name": "Error cases", "item": [
       {"name": "400 invalid book fields", "event": [{"listen": "test", "script": {"exec": ["pm.test('400 and fields', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().fields).to.have.property('isbn'); });"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"title\":\"\",\"isbn\":\"\",\"publishedYear\":1400,\"copies\":0,\"authorId\":1}"}, "url": "{{baseUrl}}/api/books"}},
@@ -46,6 +42,12 @@
       {"name": "409 referenced author deletion", "event": [{"listen": "test", "script": {"exec": ["pm.test('409', () => pm.response.to.have.status(409));"]}}], "request": {"method": "DELETE", "url": "{{baseUrl}}/api/authors/1"}},
       {"name": "409 duplicate active loan", "event": [{"listen": "test", "script": {"exec": ["pm.test('409', () => pm.response.to.have.status(409));"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"bookId\":2,\"memberId\":2}"}, "url": "{{baseUrl}}/api/loans"}},
       {"name": "409 already returned loan", "event": [{"listen": "test", "script": {"exec": ["pm.test('409', () => pm.response.to.have.status(409));"]}}], "request": {"method": "PUT", "url": "{{baseUrl}}/api/loans/1/return"}}
+    ]},
+    {"name": "Cleanup", "item": [
+      {"name": "DELETE loan", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/loans/{{loanId}}"}},
+      {"name": "DELETE book", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}"}},
+      {"name": "DELETE member", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/members/{{memberId}}"}},
+      {"name": "DELETE author", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/authors/{{authorId}}"}}
     ]}
   ]
 }
