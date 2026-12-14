@@ -48,6 +48,12 @@ class AuthorControllerTest {
         mvc.perform(get("/api/authors/99")).andExpect(status().isNotFound());
     }
 
+    @Test void nonNumericIdReturns400() throws Exception {
+        mvc.perform(get("/api/authors/not-a-number"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
     @Test void deleteReturns204() throws Exception {
         mvc.perform(delete("/api/authors/3")).andExpect(status().isNoContent());
         verify(service).delete(3L);

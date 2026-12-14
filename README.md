@@ -25,7 +25,7 @@ Do not rerun `schema.sql` on a populated database. Credentials in a real deploym
 
 Book requests use `title`, `isbn`, `publishedYear`, `copies`, `authorId`. Member requests use `name`, `email`, `joinedOn`. Loan creation accepts only `bookId` and `memberId`; the server sets `borrowedOn` to today, `dueOn` to 14 days later, and `returned` to `false`. All responses are DTOs with IDs for relations.
 
-POST returns 201, DELETE 204. Unknown IDs return 404. Invalid fields return 400 with a `fields` object. Business and deletion conflicts return 409. A book's ISBN must be unique; active loans cannot exceed copies; a member cannot borrow the same book twice at once; and a returned loan cannot be returned again.
+POST returns 201, DELETE 204. Unknown IDs return 404. Invalid fields return 400 with a `fields` object. Business and deletion conflicts return 409. Error responses follow Eventia's `status`, `error`, `message`, `fields`, `timestamp` shape. A book's ISBN must be unique; active loans cannot exceed copies; a member cannot borrow the same book twice at once; and a returned loan cannot be returned again.
 
 Import `postman/Library.postman_collection.json` into Postman. Its `baseUrl` variable defaults to `http://localhost:8080`. Run create requests before requests that use captured IDs. Error examples are under the `Error cases` folder.
 
@@ -34,3 +34,6 @@ Import `postman/Library.postman_collection.json` into Postman. Its `baseUrl` var
 - [General instructions](https://github.com/MohamedShehab280/java-spring/blob/week-06/project/README.md)
 - [Library requirements](https://github.com/MohamedShehab280/java-spring/blob/week-06/project/01-library/REQUIREMENTS.md)
 - [Original schema](https://github.com/MohamedShehab280/java-spring/blob/week-06/project/01-library/schema.sql)
+- [Eventia example](https://github.com/MohamedShehab280/java-spring/tree/week-06/eventia)
+
+The course's Eventia uses Spring Boot 4 and Java 21. This project uses Spring Boot 3 and Java 17 for a smaller local setup while keeping the same layered design. Its database setting is `validate` as required by the library assignment, even though the Eventia example uses `update`.
