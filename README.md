@@ -2,6 +2,20 @@
 
 College library backend built with Spring Boot and PostgreSQL. The database schema is supplied in `schema.sql`; the application only validates it (`spring.jpa.hibernate.ddl-auto=validate`).
 
+## Project layout
+
+Java packages are grouped by library feature, so each feature's controller, service, repository, entity, and DTOs stay together:
+
+```text
+src/main/java/com/library/
+├── LibraryApplication.java
+├── author/
+├── book/
+├── common/
+├── loan/
+└── member/
+```
+
 ## Run
 
 1. Install Java 17+, Maven, and PostgreSQL.
