@@ -18,6 +18,6 @@ public class LoanController {
     @PutMapping("/{id}/return") public LoanResponse returnBook(@PathVariable Long id) { return service.returnBook(id); }
     @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
-        return ResponseEntity.noContent().header("X-Message", "Loan deleted successfully").build();
+        return ResponseEntity.noContent().build();
     }
 }

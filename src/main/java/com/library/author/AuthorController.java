@@ -20,6 +20,6 @@ public class AuthorController {
     @PutMapping("/{id}") public AuthorResponse update(@PathVariable Long id, @Valid @RequestBody AuthorRequest request) { return service.update(id, request); }
     @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
-        return ResponseEntity.noContent().header("X-Message", "Author deleted successfully").build();
+        return ResponseEntity.noContent().build();
     }
 }
