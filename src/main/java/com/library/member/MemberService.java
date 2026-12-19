@@ -30,9 +30,9 @@ public class MemberService {
     }
     public void delete(Long id) {
         Member member = find(id);
-        if (loans.existsByMemberId(id)) throw new ConflictException("Cannot delete member while loans reference it");
+        if (loans.existsByMemberId(id)) throw new ConflictException("Cannot delete this member because one or more loans still reference them.");
         try { members.delete(member); members.flush(); }
-        catch (DataIntegrityViolationException ex) { throw new ConflictException("Cannot delete member while loans reference it"); }
+        catch (DataIntegrityViolationException ex) { throw new ConflictException("Cannot delete this member because one or more loans still reference them."); }
     }
     public Member find(Long id) { return members.findById(id).orElseThrow(() -> new NotFoundException("Member", id)); }
 }

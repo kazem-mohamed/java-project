@@ -17,15 +17,15 @@ public class ApiExceptionHandler {
     ResponseEntity<ErrorResponse> invalid(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(error -> fields.putIfAbsent(error.getField(), error.getDefaultMessage()));
-        return build(HttpStatus.BAD_REQUEST, "Validation failed", fields);
+        return build(HttpStatus.BAD_REQUEST, "Request validation failed. Check the fields object for details.", fields);
     }
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<ErrorResponse> malformed(HttpMessageNotReadableException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Malformed request body", null);
+        return build(HttpStatus.BAD_REQUEST, "Request body is missing or contains invalid JSON.", null);
     }
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     ResponseEntity<ErrorResponse> typeMismatch(MethodArgumentTypeMismatchException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Invalid value for " + ex.getName(), null);
+        return build(HttpStatus.BAD_REQUEST, "Invalid value for '" + ex.getName() + "'.", null);
     }
     @ExceptionHandler(NotFoundException.class)
     ResponseEntity<ErrorResponse> missing(NotFoundException ex) {

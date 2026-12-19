@@ -44,10 +44,10 @@
       {"name": "409 already returned loan", "event": [{"listen": "test", "script": {"exec": ["pm.test('409', () => pm.response.to.have.status(409));"]}}], "request": {"method": "PUT", "url": "{{baseUrl}}/api/loans/1/return"}}
     ]},
     {"name": "Cleanup", "item": [
-      {"name": "DELETE loan", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/loans/{{loanId}}"}},
-      {"name": "DELETE book", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}"}},
-      {"name": "DELETE member", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/members/{{memberId}}"}},
-      {"name": "DELETE author", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/authors/{{authorId}}"}}
+      {"name": "DELETE loan", "event": [{"listen": "test", "script": {"exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));", "pm.test('Success message', () => pm.response.to.have.header('X-Message', 'Loan deleted successfully'));", "pm.test('Empty response body', () => pm.expect(pm.response.text()).to.equal('')); "]}}], "request": {"method": "DELETE", "url": "{{baseUrl}}/api/loans/{{loanId}}"}},
+      {"name": "DELETE book", "event": [{"listen": "test", "script": {"exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));", "pm.test('Success message', () => pm.response.to.have.header('X-Message', 'Book deleted successfully'));", "pm.test('Empty response body', () => pm.expect(pm.response.text()).to.equal('')); "]}}], "request": {"method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}"}},
+      {"name": "DELETE member", "event": [{"listen": "test", "script": {"exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));", "pm.test('Success message', () => pm.response.to.have.header('X-Message', 'Member deleted successfully'));", "pm.test('Empty response body', () => pm.expect(pm.response.text()).to.equal('')); "]}}], "request": {"method": "DELETE", "url": "{{baseUrl}}/api/members/{{memberId}}"}},
+      {"name": "DELETE author", "event": [{"listen": "test", "script": {"exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));", "pm.test('Success message', () => pm.response.to.have.header('X-Message', 'Author deleted successfully'));", "pm.test('Empty response body', () => pm.expect(pm.response.text()).to.equal('')); "]}}], "request": {"method": "DELETE", "url": "{{baseUrl}}/api/authors/{{authorId}}"}}
     ]}
   ]
 }

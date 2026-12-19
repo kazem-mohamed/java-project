@@ -28,9 +28,9 @@ public class AuthorService {
     }
     public void delete(Long id) {
         Author author = find(id);
-        if (books.existsByAuthorId(id)) throw new ConflictException("Cannot delete author while books reference it");
+        if (books.existsByAuthorId(id)) throw new ConflictException("Cannot delete this author because one or more books still reference them.");
         try { authors.delete(author); authors.flush(); }
-        catch (DataIntegrityViolationException ex) { throw new ConflictException("Cannot delete author while books reference it"); }
+        catch (DataIntegrityViolationException ex) { throw new ConflictException("Cannot delete this author because one or more books still reference them."); }
     }
     public Author find(Long id) { return authors.findById(id).orElseThrow(() -> new NotFoundException("Author", id)); }
 }

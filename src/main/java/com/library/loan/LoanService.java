@@ -27,14 +27,14 @@ public class LoanService {
         Book book = books.findLockedById(request.bookId()).orElseThrow(() -> new NotFoundException("Book", request.bookId()));
         Member member = members.findById(request.memberId()).orElseThrow(() -> new NotFoundException("Member", request.memberId()));
         if (loans.existsByBookIdAndMemberIdAndReturnedFalse(book.getId(), member.getId()))
-            throw new ConflictException("Member already has an active loan for this book");
+            throw new ConflictException("This member already has an active loan for this book.");
         if (loans.countByBookIdAndReturnedFalse(book.getId()) >= book.getCopies())
-            throw new ConflictException("No available copies of this book");
+            throw new ConflictException("No copies of this book are currently available.");
         return LoanResponse.from(loans.save(new Loan(book, member, LocalDate.now(clock))));
     }
     public LoanResponse returnBook(Long id) {
         Loan loan = find(id);
-        if (loan.isReturned()) throw new ConflictException("Book has already been returned");
+        if (loan.isReturned()) throw new ConflictException("This loan has already been returned.");
         loan.markReturned();
         return LoanResponse.from(loan);
     }

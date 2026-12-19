@@ -18,5 +18,8 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
     @PutMapping("/{id}") public MemberResponse update(@PathVariable Long id, @Valid @RequestBody MemberRequest request) { return service.update(id, request); }
-    @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable Long id) { service.delete(id); return ResponseEntity.noContent().build(); }
+    @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().header("X-Message", "Member deleted successfully").build();
+    }
 }
